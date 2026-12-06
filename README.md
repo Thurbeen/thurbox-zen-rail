@@ -17,6 +17,7 @@ thurbox-cli mod check
 ```
 
 The mod places itself: you do not edit `layout.lua`.
+`thurbox-cli mod update` fetches a newer version.
 
 ## Keys and palette actions
 
