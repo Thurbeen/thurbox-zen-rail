@@ -23,7 +23,7 @@ A thurbox interface mod. It gives the agent pane almost the full width.
   blocked session's row jumps to it the same way. Click the row of the
   session you are on to open its peek card. A click outside the card
   closes it.
-- The `zen rail: peek` command, in the command list (`ctrl+p`), opens a
+- The `zen rail: peek` command, in thurbox's `Ctrl+P` palette, opens a
   peek card beside that session's dot. The card shows another session:
   its agent and how long it has had its status, its repository and
   branch, its model, cost and context use when the agent reports them,
@@ -64,7 +64,7 @@ does without the mod. Press `F9` to get the list back.
 | --- | --- | --- | --- |
 | `F9` | everywhere | `sessions.toggle_panel` | Hides the session list and shows the rail, or shows the list again. It is thurbox's own key. |
 | `alt+j` | everywhere | `zen_rail.jump` | Goes to the next session that needs you, or back when none does. |
-| none | command list | `zen_rail.peek` | Opens or closes the peek card. |
+| none | `Ctrl+P` palette | `zen_rail.peek` | Opens or closes the peek card. |
 | `j`/`k`, `down`/`up` | peek card | | Shows the next or previous session. |
 | `enter` | peek card | | Goes to the session on the card. |
 | `n` | peek card | | Goes to the next session that needs you. |
@@ -74,7 +74,8 @@ does without the mod. Press `F9` to get the list back.
 `alt+j` is global: it is taken before the agent's terminal sees it, so
 the agent's shell loses that chord. You can rebind it with `bindings` in
 `ui.json`, and you can give `zen_rail.peek` a key the same way. Both
-actions are in the command list, so its keys view lists them. The
+actions are in thurbox's `Ctrl+P` palette, which lists them with their
+keys. The
 action band shows a `Jump` pill for `alt+j`. The rail has no key of its
 own: it is how the hidden list looks while the mod is installed.
 
@@ -149,7 +150,7 @@ Then it checks:
 - `mod check` loads the mod.
 - The agent's terminal reports 88 of 120 columns with the list shown, 113
   with the rail, and 88 again after `F9` brings the list back.
-- `alt+j` answers, and the command list offers the peek.
+- `alt+j` answers, and the `Ctrl+P` palette offers the peek and opens it.
 - `mod remove` unloads the mod.
 
 ## License

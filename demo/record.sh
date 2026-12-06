@@ -83,10 +83,10 @@ sleep 3
 keys Escape
 sleep 1.5
 keys C-p
-wait_for "type to filter commands" "the command list did not open"
+wait_for "type to filter commands" "the Ctrl+P palette did not open"
 sleep 0.8
 keys -l "peek at another"
-wait_for "zen rail: peek" "the command list does not offer the peek"
+wait_for "zen rail: peek" "the Ctrl+P palette does not offer the peek"
 sleep 1.2
 keys Enter
 wait_for "esc close" "the peek card did not open"

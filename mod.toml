@@ -9,4 +9,4 @@ pane = { source = "mods/56_zen_rail.lua", path = "mods/56_zen_rail.lua" }
 media = "https://github.com/Thurbeen/thurbox-zen-rail/releases/download/v0.1.0/demo.gif"
 media_alt = "F9 swaps the session list for a rail of status dots and the agent pane widens; alt+j jumps to the session that needs you; the peek card shows another session"
 platforms = ["Linux", "macOS"]
-notes = "Keys: F9, thurbox's own session-list key, shows the rail; alt+j jumps to the next session that needs you, or back. Peek is the command-list entry 'zen rail: peek'. Declares no capability. Needs thurbox 3.38.0 or later."
+notes = "Keys: F9, thurbox's own session-list key, shows the rail; alt+j jumps to the next session that needs you, or back. Peek is 'zen rail: peek' in thurbox's Ctrl+P palette; a click on a rail row opens that session. Declares no capability. Needs thurbox 3.38.0 or later."

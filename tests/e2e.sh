@@ -85,18 +85,18 @@ wait_for "demo (claude-code)" "alt+j did not go back when no other session needs
 printf 'ok: alt+j goes back when no other session needs you\n'
 
 keys C-p
-wait_for "type to filter commands" "the command list did not open"
+wait_for "type to filter commands" "the Ctrl+P palette did not open"
 keys -l "peek at another"
-wait_for "zen rail: peek" "the command list does not offer the peek"
+wait_for "zen rail: peek" "the Ctrl+P palette does not offer the peek"
 keys Enter
-wait_for "esc close" "the peek card did not open from the command list"
+wait_for "esc close" "the peek card did not open from the Ctrl+P palette"
 keys Escape
 for _ in $(seq 1 50); do
   screen | grep -qF "esc close" || break
   sleep 0.2
 done
 if screen | grep -qF "esc close"; then fail "esc did not close the peek card"; fi
-printf 'ok: the peek card opens from the command list and esc closes it\n'
+printf 'ok: the peek card opens from the Ctrl+P palette and esc closes it\n'
 
 keys F9
 wait_for "Sessions" "F9 did not bring the list back"
