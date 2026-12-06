@@ -5,6 +5,15 @@ local zen = {}
 
 zen.OWNER = "zen-rail"
 zen.RAIL_COLS = 5
+zen.PICK_ROLE = "action:zen_rail.pick"
+
+function zen.hovered()
+  local hover = thurbox and thurbox.hover
+  if type(hover) ~= "table" or hover.role ~= zen.PICK_ROLE then
+    return nil
+  end
+  return hover.id
+end
 
 function zen.rail_cols()
   if panels.shown("sessions") then
@@ -44,6 +53,9 @@ function zen.ordered()
 end
 
 function zen.find(id)
+  if id == nil then
+    return nil
+  end
   local list = zen.ordered()
   local index = ordered_cache.at[id]
   return index and list[index] or nil, index

@@ -207,6 +207,14 @@ function peek.on_key(key)
   return true
 end
 
+function peek.open(id)
+  if store[PEEK] == id then
+    peek.close()
+  else
+    store[PEEK] = id
+  end
+end
+
 function peek.toggle()
   if peek.peeked() then
     peek.close()

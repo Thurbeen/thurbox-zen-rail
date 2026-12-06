@@ -29,6 +29,24 @@ agent_cols() {
   fail "the agent's shell did not answer $tag"
 }
 
+rail_row_of() {
+  local label="$1" row
+  row=$(screen | cut -c1-5 | grep -n -- "$label" | head -n 1 | cut -d: -f1)
+  [ -n "$row" ] || fail "the rail shows no dot labelled $label"
+  printf '%s' "$row"
+}
+
+point_at() {
+  keys -l $'\e[<35;3;'"$1"'M'
+  sleep 0.3
+}
+
+click_on() {
+  point_at "$1"
+  keys -l $'\e[<0;3;'"$1"'M'
+  keys -l $'\e[<0;3;'"$1"'m'
+}
+
 expect_cols() {
   local tag="$1" wanted="$2" got
   got=$(agent_cols "$tag")
@@ -38,6 +56,7 @@ expect_cols() {
 
 add_session demo
 add_session other
+add_session stuck "fleet signal blocked '{}'"
 start_thurbox "$COLS" "$ROWS"
 wait_for "demo" "the demo session did not appear"
 wait_for "other" "the other session did not appear"
@@ -51,9 +70,37 @@ keys F9
 wait_for "  ≡  " "F9 did not open the rail"
 expect_cols rail $((COLS - RAIL_COLS - BORDERS))
 
+row=$(rail_row_of " ot")
+point_at "$row"
+wait_for "other · " "pointing at the other dot shows no label"
+printf 'ok: pointing at a dot labels it\n'
+click_on "$row"
+wait_for "other (claude-code)" "a click on the other dot did not switch to it"
+expect_cols click-other $((COLS - RAIL_COLS - BORDERS))
+
+row=$(rail_row_of " de")
+click_on "$row"
+wait_for "demo (claude-code)" "a click on the demo dot did not switch to it"
+printf 'ok: a click on a dot switches to its session\n'
+
+click_on "$row"
+wait_for "esc close" "a second click on the selected dot did not open its peek card"
+keys Escape
+for _ in $(seq 1 50); do
+  screen | grep -qF "esc close" || break
+  sleep 0.2
+done
+printf 'ok: a second click peeks\n'
+
+row=$(rail_row_of " st")
+click_on "$row"
+wait_for "stuck (claude-code)" "a click on the blocked dot did not jump to it"
+expect_cols click-stuck $((COLS - RAIL_COLS - BORDERS))
+printf 'ok: a click on a blocked dot jumps to it\n'
+
 keys M-j
-wait_for "no session needs you" "alt+j did not answer"
-printf 'ok: alt+j answered\n'
+wait_for "demo (claude-code)" "alt+j did not go back when no other session needs you"
+printf 'ok: alt+j goes back when no other session needs you\n'
 
 keys C-p
 wait_for "type to filter commands" "the command list did not open"

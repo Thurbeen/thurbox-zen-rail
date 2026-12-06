@@ -29,6 +29,14 @@ return {
     },
   },
 
+  actions = {
+    {
+      name = "zen_rail.pick",
+      desc = "open the session whose rail dot was clicked, or peek at it when it is already open",
+      effect = "ui-write",
+    },
+  },
+
   pills = {
     { action = "zen_rail.jump", label = "Jump", priority = 4 },
   },
@@ -38,6 +46,11 @@ return {
   render = peek.render,
 
   on_key = peek.on_key,
+
+  on_outside = function()
+    peek.close()
+    return true
+  end,
 
   ui_state = function()
     return { peek_open = peek.peeked() ~= nil, rail_open = zen.rail_cols() ~= nil }
@@ -55,6 +68,17 @@ return {
       zen.jump()
     elseif action == "zen_rail.peek" then
       peek.toggle()
+    elseif action == "zen_rail.pick" then
+      local id = zen.hovered()
+      if not id then
+        return true
+      end
+      if id == store.selected then
+        peek.open(id)
+      else
+        peek.close()
+        zen.go(id)
+      end
     else
       return false
     end
