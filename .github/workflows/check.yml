@@ -1,0 +1,48 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: thurbox-zen-rail
+
+      - name: Install the gate's tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tmux unzip
+
+          tools="$RUNNER_TEMP/tools"
+          mkdir -p "$tools"
+
+          curl -fsSL https://github.com/Thurbeen/thurbox/releases/download/v3.38.0/thurbox-v3.38.0-x86_64-unknown-linux-gnu.tar.gz -o "$tools/thurbox.tar.gz"
+          echo "6ef66fe0f93961052ed05fc87fca06a78357662c708f374c0c555f30c06d1a91  $tools/thurbox.tar.gz" | sha256sum -c -
+          tar -xzf "$tools/thurbox.tar.gz" -C "$tools"
+
+          curl -fsSL https://github.com/JohnnyMorganz/StyLua/releases/download/v2.6.0/stylua-linux-x86_64.zip -o "$tools/stylua.zip"
+          echo "a485f72bbfa22e4642e77a84b5edc2611a5cab7477b34e2e709dd8f78e919895  $tools/stylua.zip" | sha256sum -c -
+          unzip -q "$tools/stylua.zip" -d "$tools"
+
+          curl -fsSL https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip -o "$tools/selene.zip"
+          echo "713a9c35758e51ca008a00f6fdc2bdfe36504a04212f06e63013fa5a6fe41168  $tools/selene.zip" | sha256sum -c -
+          unzip -q "$tools/selene.zip" -d "$tools"
+
+          curl -fsSL https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz -o "$tools/shellcheck.tar.xz"
+          echo "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  $tools/shellcheck.tar.xz" | sha256sum -c -
+          tar -xJf "$tools/shellcheck.tar.xz" -C "$tools" --strip-components=1 shellcheck-v0.12.0/shellcheck
+
+          chmod +x "$tools"/stylua "$tools"/selene "$tools"/shellcheck
+          echo "$tools" >> "$GITHUB_PATH"
+
+      - name: Check
+        working-directory: thurbox-zen-rail
+        run: bash scripts/check.sh
