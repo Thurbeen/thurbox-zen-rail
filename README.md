@@ -22,7 +22,7 @@ The mod places itself: you do not edit `layout.lua`.
 
 | Key | Where | Does |
 | --- | --- | --- |
-| `F9` | everywhere | Thurbox's own key: hides the session list and shows the rail, or brings the list back. |
+| `F9` | everywhere | thurbox's own key: hides the session list and shows the rail, or brings the list back. |
 | `alt+j` | everywhere | Goes to the next session that needs you (blocked, done, failed or unreachable), or back to the one you came from when none does. |
 | `j` / `down`, `k` / `up` | peek card | Shows the next or previous session. |
 | `enter` | peek card | Goes to the session on the card. |
@@ -74,8 +74,9 @@ Press `F9` to bring it back.
 ## Requirements
 
 - thurbox 3.38.0 or later.
-- No capability: the mod runs no program, reads no file and does not type into
-  or create a session. It reads the session list thurbox publishes to every pane.
+- No capability: the mod runs no program, reads no file and does not type
+  into or create a session. It reads the session list thurbox publishes to
+  every pane.
 - Linux and macOS. Only Linux is tested.
 - No other program.
 
@@ -128,9 +129,9 @@ It runs no program and exposes no file or CLI.
 - It shows the rail whenever the session list is hidden, including when
   another mod hides it.
 - The rail's fill, the blocked row's tint and the toasts' background need a
-  theme with `#rrggbb` colours, such as `doom` or `catppuccin-mocha`. On a
-  theme of terminal colours, such as `default`, they draw without a
-  background.
+  theme with `#rrggbb` colours, such as thurbox's `doom` or
+  `catppuccin-mocha`. On a theme of terminal colours, such as `default`, they
+  draw without a background.
 - A click opens the row under the last reported pointer position. A
   terminal that sends a click without a move before it can open the wrong
   row.
@@ -138,7 +139,8 @@ It runs no program and exposes no file or CLI.
 ## Develop
 
 - `scripts/check.sh` is the gate CI runs on thurbox 3.38.0: `stylua`,
-  `selene`, `shellcheck`, `tests/independence.sh` and `tests/e2e.sh`. Commit
+  `selene`, `shellcheck`, `tests/independence.sh` and `tests/e2e.sh`. It
+  also needs `git`, `tmux`, `thurbox`, `thurbox-cli` and `fleet` on `PATH`. Commit
   first: the end-to-end test installs this repository's `HEAD`.
 - `demo/record.sh <dir>` records `demo.gif` and `demo.mp4` with `agg` and
   `ffmpeg`.
