@@ -137,8 +137,8 @@ It runs no program and exposes no file or CLI.
 ## Develop
 
 - `scripts/check.sh` is the gate CI runs on thurbox 3.38.0: `stylua`,
-  `selene`, `shellcheck` and `tests/e2e.sh`. Commit first: the end-to-end
-  test installs this repository's `HEAD`.
+  `selene`, `shellcheck`, `tests/independence.sh` and `tests/e2e.sh`. Commit
+  first: the end-to-end test installs this repository's `HEAD`.
 - `demo/record.sh <dir>` records `demo.gif` and `demo.mp4` with `agg` and
   `ffmpeg`.
 
