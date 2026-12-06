@@ -1,5 +1,7 @@
 local panels = require("lib.panels")
 local ui = require("lib.ui")
+local theme = require("lib.theme")
+local session_model = require("lib.session_model")
 
 local zen = {}
 
@@ -104,6 +106,22 @@ function zen.jump()
     return
   end
   command("message", { text = "no session needs you" })
+end
+
+function zen.glyph(session)
+  local work = session_model.pending()[session.id]
+  if work then
+    if work.phase == "failed" then
+      return { glyph = "✗", color = theme.role("status_error") }
+    end
+    return { glyph = "◌", color = theme.muted }
+  end
+  return ui.status(
+    session.status,
+    zen.now_ms() / 1000,
+    ui.printing(session.id),
+    session.status_source
+  )
 end
 
 function zen.key(action)

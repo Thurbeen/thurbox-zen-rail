@@ -64,14 +64,14 @@ sleep 3
 keys M-j
 wait_for "auth-refactor (claude-code)" "alt+j did not go back"
 sleep 2
-row=$(rail_row_of " fl")
+row=$(rail_row_named flaky-e2e)
 point_at "$row"
 wait_for "flaky-e2e · " "pointing at flaky-e2e shows no label"
 sleep 1.8
 click_on "$row"
 wait_for "flaky-e2e (claude-code)" "a click did not open flaky-e2e"
 sleep 2
-row=$(rail_row_of " au")
+row=$(rail_row_named auth-refactor)
 point_at "$row"
 sleep 1.2
 click_on "$row"

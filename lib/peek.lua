@@ -91,7 +91,7 @@ local function wrapped(text, rows)
 end
 
 local function card(session, height)
-  local status = theme.status(session.status)
+  local status = zen.glyph(session)
   local since = session.status_since_ms
       and widgets.time_ago(session.status_since_ms):gsub(" ago$", "")
     or nil
@@ -186,23 +186,28 @@ function peek.render(ctx)
   return card(session, ctx.height)
 end
 
+local function plain(key)
+  return not (key.ctrl or key.alt or key.cmd)
+end
+
 function peek.on_key(key)
   local session = peek.peeked()
   if not session then
     return false
   end
-  if key.key == "esc" then
-    peek.close()
-  elseif key.key == "j" or key.key == "down" then
+  local name = plain(key) and key.key or nil
+  if name == "j" or name == "down" then
     peek.show(1)
-  elseif key.key == "k" or key.key == "up" then
+  elseif name == "k" or name == "up" then
     peek.show(-1)
-  elseif key.key == "enter" then
+  elseif name == "enter" then
     zen.go(session.id)
     peek.close()
-  elseif key.key == "n" then
+  elseif name == "n" then
     peek.close()
     zen.jump()
+  else
+    peek.close()
   end
   return true
 end

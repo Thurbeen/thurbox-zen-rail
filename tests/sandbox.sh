@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+export LC_ALL=C.UTF-8
+
+first_cols() {
+  sed -E "s/^(.{0,$1}).*/\\1/"
+}
+
 sandbox_init() {
   S=$(mktemp -d)
   SOCK="zen-rail-$$"
@@ -74,6 +80,15 @@ wait_for() {
   fail "$what"
 }
 
+wait_gone() {
+  local gone="$1" what="$2"
+  for _ in $(seq 1 50); do
+    if ! screen | grep -qF -- "$gone"; then return 0; fi
+    sleep 0.2
+  done
+  fail "$what"
+}
+
 install_mod() {
   thurbox-cli mod install "git+file://$1" >"$S/install.txt" 2>&1 || {
     cat "$S/install.txt" >&2
@@ -96,11 +111,16 @@ focus_session() {
   wait_for "$ " "the agent's shell did not prompt"
 }
 
-rail_row_of() {
-  local label="$1" row
-  row=$(screen | cut -c1-5 | grep -n -- "$label" | head -n 1 | cut -d: -f1)
-  [ -n "$row" ] || fail "the rail shows no dot labelled $label"
-  printf '%s' "$row"
+rail_row_named() {
+  local row
+  for row in $(screen | first_cols 5 | grep -n '[^ ▌▏]' | cut -d: -f1 | awk -v last="$(screen | wc -l)" '$1 > 2 && $1 < last'); do
+    point_at "$row"
+    if screen | grep 'click:' | grep -qF " $1 · "; then
+      printf '%s' "$row"
+      return 0
+    fi
+  done
+  fail "no rail row is $1"
 }
 
 point_at() {

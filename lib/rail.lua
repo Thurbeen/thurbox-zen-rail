@@ -5,15 +5,8 @@ local zen = require("thurbox-zen-rail.lib.zen")
 local LIFE_CELLS = 6
 local BODY_COLS = 28
 
-local LABEL_COLS = 2
-
 local function pulse_on()
   return math.floor(zen.now_ms() / 1000) % 2 == 0
-end
-
-local function initials(session)
-  local name = (session.name or session.id or ""):lower():gsub("[^%w]", "")
-  return widgets.pad(name:sub(1, LABEL_COLS), LABEL_COLS)
 end
 
 local function row_bg(session, selected, hovered)
@@ -29,23 +22,20 @@ local function row_bg(session, selected, hovered)
   return nil
 end
 
-local function dot(session, selected, hovered)
-  local status = theme.status(session.status)
+local function dot(session, selected, hovered, cols)
+  local status = zen.glyph(session)
   local bg = row_bg(session, selected, hovered)
   local bar = selected and "▌" or hovered and "▏" or " "
   local bar_fg = selected and theme.role("border_focused") or theme.text
-  local label_style = selected and { fg = theme.role("selection_fg"), bg = bg, bold = true }
-    or hovered and { fg = theme.text, bg = bg, bold = true }
-    or { fg = theme.muted, bg = bg }
-  local target = { id = session.id, role = zen.PICK_ROLE }
+  local before = math.floor((cols - 1) / 2)
   local function run(text, style)
-    return { text = text, style = style, id = target.id, role = target.role }
+    return { text = text, style = style, id = session.id, role = zen.PICK_ROLE }
   end
   return {
     run(bar, { fg = bar_fg, bg = bg }),
-    run(status.glyph, { fg = status.color, bg = bg, bold = true }),
-    run(" ", { bg = bg }),
-    run(initials(session), label_style),
+    run(string.rep(" ", before - 1), { bg = bg }),
+    run(status.glyph, { fg = status.color, bg = bg, bold = not status.dim, dim = status.dim }),
+    run(string.rep(" ", cols - before - 1), { bg = bg }),
   }
 end
 
@@ -66,7 +56,7 @@ local function rail(cols, height)
   local selected = store.selected
   local hovered = zen.hovered()
   for _, session in ipairs(sessions) do
-    lines[#lines + 1] = dot(session, session.id == selected, session.id == hovered)
+    lines[#lines + 1] = dot(session, session.id == selected, session.id == hovered, cols)
     if spaced then
       lines[#lines + 1] = { { text = "" } }
     end
@@ -80,7 +70,7 @@ local function rail(cols, height)
 end
 
 local function hover_label(session)
-  local status = theme.status(session.status)
+  local status = zen.glyph(session)
   local since = session.status_since_ms
       and widgets.time_ago(session.status_since_ms):gsub(" ago$", "")
     or nil
