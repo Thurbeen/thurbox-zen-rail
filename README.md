@@ -6,7 +6,6 @@ agent pane gets almost the full width.
 
 ![F9 swaps the session list for a rail of status dots, alt+j jumps to the session that needs you, and the peek card shows another session](https://github.com/Thurbeen/thurbox-zen-rail/releases/download/v0.1.0/demo.gif)
 
-`demo/record.sh` records the demo.
 [Watch it as a video](https://github.com/Thurbeen/thurbox-zen-rail/releases/download/v0.1.0/demo.mp4).
 
 ## Install
@@ -30,8 +29,8 @@ The mod places itself: you do not edit `layout.lua`.
 | `n` | peek card | Does what `alt+j` does. |
 | any other key | peek card | Closes the card. Press the key again for its usual action. |
 
-The rail follows the session list's toggle, so it moves with `F9` if you
-rebind it. `alt+j` is global: the agent's terminal never sees that chord.
+If you rebind the session list's toggle (`F9`), the rail follows the new
+key. `alt+j` is global: the agent's terminal never sees that chord.
 Rebind it with `bindings` in `ui.json`. The action band shows it as a
 `Jump` pill.
 
@@ -75,8 +74,8 @@ Press `F9` to bring it back.
 ## Requirements
 
 - thurbox 3.38.0 or later.
-- No capability: the mod runs no program, reads no file and does not touch
-  sessions. It reads the session list thurbox publishes to every pane.
+- No capability: the mod runs no program, reads no file and does not type into
+  or create a session. It reads the session list thurbox publishes to every pane.
 - Linux and macOS. Only Linux is tested.
 - No other program.
 
