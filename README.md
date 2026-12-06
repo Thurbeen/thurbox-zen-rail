@@ -96,6 +96,7 @@ Reads:
 | Panel `sessions` | whether thurbox's session list is shown; the rail shows when it is hidden |
 | Event `session.status` | `session`, `name`, `to`; raises a toast for `blocked`, `done`, `failed` |
 | `store.selected` | the selected session id |
+| `lib.session_model.pending()` | thurbox's own helper: the work each session has pending |
 
 Writes to `store`:
 
