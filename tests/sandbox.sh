@@ -95,3 +95,21 @@ focus_session() {
   wait_for "$1 (claude-code)" "the agent pane did not show $1"
   wait_for "$ " "the agent's shell did not prompt"
 }
+
+rail_row_of() {
+  local label="$1" row
+  row=$(screen | cut -c1-5 | grep -n -- "$label" | head -n 1 | cut -d: -f1)
+  [ -n "$row" ] || fail "the rail shows no dot labelled $label"
+  printf '%s' "$row"
+}
+
+point_at() {
+  keys -l $'\e[<35;3;'"$1"'M'
+  sleep 0.3
+}
+
+click_on() {
+  point_at "$1"
+  keys -l $'\e[<0;3;'"$1"'M'
+  keys -l $'\e[<0;3;'"$1"'m'
+}

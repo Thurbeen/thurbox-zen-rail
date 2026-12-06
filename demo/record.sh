@@ -63,7 +63,25 @@ wait_for "deps-bump (claude-code)" "alt+j did not go to deps-bump"
 sleep 3
 keys M-j
 wait_for "auth-refactor (claude-code)" "alt+j did not go back"
-sleep 2.5
+sleep 2
+row=$(rail_row_of " fl")
+point_at "$row"
+wait_for "flaky-e2e · " "pointing at flaky-e2e shows no label"
+sleep 1.8
+click_on "$row"
+wait_for "flaky-e2e (claude-code)" "a click did not open flaky-e2e"
+sleep 2
+row=$(rail_row_of " au")
+point_at "$row"
+sleep 1.2
+click_on "$row"
+wait_for "auth-refactor (claude-code)" "a click did not open auth-refactor"
+sleep 1.5
+click_on "$row"
+wait_for "esc close" "a second click did not open the peek card"
+sleep 3
+keys Escape
+sleep 1.5
 keys C-p
 wait_for "type to filter commands" "the command list did not open"
 sleep 0.8
@@ -74,7 +92,7 @@ keys Enter
 wait_for "esc close" "the peek card did not open"
 sleep 3
 keys j
-sleep 2.5
+sleep 2
 keys Escape
 sleep 1.5
 keys F9

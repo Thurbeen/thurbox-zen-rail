@@ -11,12 +11,18 @@ A thurbox interface mod. It gives the agent pane almost the full width.
 - `F9`, the key that hides the session list, now puts a rail of 5
   columns in its place, on the left edge of the agent pane. The agent's
   terminal gets all the other columns, and its program sees the new width.
-  The rail shows one status dot per session, in the list's order, on a
-  tinted column. A bar marks the selected session, and a blocked session's
-  row is tinted and pulses. Press `F9` again to get the session list back.
-  If you rebind the list's toggle, the rail follows the new key.
-- The rail is not focusable and takes no clicks. Use `alt+j` and the
-  peek card to move between sessions.
+  The rail shows one row per session, in the list's order, on a tinted
+  column: the session's status glyph in its status colour and the first
+  two letters of its name. The selected session's row has a bar and the
+  selection colour. A blocked session's row is tinted and pulses. Press
+  `F9` again to get the session list back. If you rebind the list's
+  toggle, the rail follows the new key.
+- The rail takes the mouse. Point at a row: the row lights up, and the
+  agent pane's bottom border names the session, its status and how long
+  it has had it. Click a row to open that session in the agent pane; a
+  blocked session's row jumps to it the same way. Click the row of the
+  session you are on to open its peek card. A click outside the card
+  closes it.
 - The `zen rail: peek` command, in the command list (`ctrl+p`), opens a
   peek card beside that session's dot. The card shows another session:
   its agent and how long it has had its status, its repository and
@@ -63,6 +69,7 @@ does without the mod. Press `F9` to get the list back.
 | `enter` | peek card | | Goes to the session on the card. |
 | `n` | peek card | | Goes to the next session that needs you. |
 | `esc` | peek card | | Closes the card. |
+| click | rail row | `zen_rail.pick` | Opens that session, or peeks at it when it is already open. |
 
 `alt+j` is global: it is taken before the agent's terminal sees it, so
 the agent's shell loses that chord. You can rebind it with `bindings` in
@@ -70,6 +77,12 @@ the agent's shell loses that chord. You can rebind it with `bindings` in
 actions are in the command list, so its keys view lists them. The
 action band shows a `Jump` pill for `alt+j`. The rail has no key of its
 own: it is how the hidden list looks while the mod is installed.
+
+A click on a row runs `zen_rail.pick`, and the row it names is the one
+under the pointer, which thurbox publishes as `thurbox.hover`. A terminal
+reports the pointer's moves to thurbox, so that row is the one you
+clicked. A terminal that sends a click with no move before it can make
+the click open the row the pointer was last on.
 
 ## Requirements and conflicts
 
