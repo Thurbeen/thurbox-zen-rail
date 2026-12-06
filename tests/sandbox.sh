@@ -74,7 +74,7 @@ fail() {
 wait_for() {
   local wanted="$1" what="$2"
   for _ in $(seq 1 100); do
-    if screen | grep -qF -- "$wanted"; then return 0; fi
+    if grep -qF -- "$wanted" <<<"$(screen)"; then return 0; fi
     sleep 0.2
   done
   fail "$what"
@@ -83,7 +83,7 @@ wait_for() {
 wait_gone() {
   local gone="$1" what="$2"
   for _ in $(seq 1 50); do
-    if ! screen | grep -qF -- "$gone"; then return 0; fi
+    if ! grep -qF -- "$gone" <<<"$(screen)"; then return 0; fi
     sleep 0.2
   done
   fail "$what"
@@ -115,7 +115,7 @@ rail_row_named() {
   local row
   for row in $(screen | first_cols 5 | grep -n '[^ ▌▏]' | cut -d: -f1 | awk -v last="$(screen | wc -l)" '$1 > 2 && $1 < last'); do
     point_at "$row"
-    if screen | grep 'click:' | grep -qF " $1 · "; then
+    if grep 'click:' <<<"$(screen)" | grep -F " $1 · " >/dev/null; then
       printf '%s' "$row"
       return 0
     fi

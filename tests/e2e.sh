@@ -19,7 +19,7 @@ agent_cols() {
     keys -l "clear; echo $tag=\$(tput cols)"
     keys Enter
     for _ in $(seq 1 15); do
-      if screen | grep -q "$tag=[0-9]"; then
+      if grep -q "$tag=[0-9]" <<<"$(screen)"; then
         screen | grep -o "$tag=[0-9]*" | tail -n 1 | cut -d= -f2
         return 0
       fi
@@ -110,7 +110,7 @@ keys F9
 wait_for "  ≡  " "F9 did not open the rail"
 expect_cols rail $((COLS - RAIL_COLS - BORDERS))
 
-if screen | sed -n "3,$((ROWS - 1))p" | first_cols 5 | grep -q '[[:alpha:]]'; then
+if grep -q '[[:alpha:]]' <<<"$(screen | sed -n "3,$((ROWS - 1))p" | first_cols 5)"; then
   fail "the rail column shows letters"
 fi
 printf 'ok: the rail column holds no letters\n'
@@ -165,11 +165,7 @@ wait_for "zen rail: peek" "the Ctrl+P palette does not offer the peek"
 keys Enter
 wait_for "esc close" "the peek card did not open from the Ctrl+P palette"
 keys Escape
-for _ in $(seq 1 50); do
-  screen | grep -qF "esc close" || break
-  sleep 0.2
-done
-if screen | grep -qF "esc close"; then fail "esc did not close the peek card"; fi
+wait_gone "esc close" "esc did not close the peek card"
 printf 'ok: the peek card opens from the Ctrl+P palette and esc closes it\n'
 
 keys F9
@@ -180,6 +176,6 @@ thurbox-cli mod remove "git+file://$REPO" >"$S/remove.txt" 2>&1 || {
   cat "$S/remove.txt" >&2
   fail "mod remove"
 }
-if thurbox-cli mod check 2>&1 | grep -q 'zen-rail'; then fail "zen-rail is still loaded after mod remove"; fi
+if grep -q 'zen-rail' <<<"$(thurbox-cli mod check 2>&1)"; then fail "zen-rail is still loaded after mod remove"; fi
 printf 'ok: removed\n'
 printf 'zen-rail e2e: PASS\n'
