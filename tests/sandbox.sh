@@ -16,6 +16,8 @@ sandbox_init() {
   mkdir -p "$HOME/.local/bin" "$HOME/agents" "$HOME/code" "$XDG_CONFIG_HOME" \
     "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$TMUX_TMPDIR"
   printf "[workspace]\nroot = '%s'\n" "$S/workspaces" >"$RUNTIME_MUX_CONFIG"
+  mkdir -p "$XDG_CONFIG_HOME/thurbox"
+  printf '[features]\nversion_check = false\nauto_update = false\n' >"$XDG_CONFIG_HOME/thurbox/settings.toml"
 
   cat >"$HOME/.local/bin/claude" <<'AGENT'
 #!/bin/sh
