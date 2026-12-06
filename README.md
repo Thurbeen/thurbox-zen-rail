@@ -79,6 +79,47 @@ Press `F9` to bring it back.
 - Linux and macOS. Only Linux is tested.
 - No other program.
 
+## Interface
+
+The mod knows no other mod. This is everything it reads and offers, for
+anyone wiring it to something else.
+
+Reads:
+
+| Input | Shape |
+| --- | --- |
+| Settings | none |
+| `thurbox.sessions` | thurbox's session list: `id`, `name`, `status`, `status_since_ms`, `status_source`, `display_order`, `agent`, `repo`, `cwd`, `branch`, `notification`, `activity`, `state_why` |
+| `thurbox.metrics.sessions[id]` | `cpu_percent`, and `agent.model`, `agent.cost_usd`, `agent.context_used_percent` |
+| `thurbox.hover` | `role` and `id` of the run under the pointer |
+| `thurbox.taken_at_ms` | the snapshot time, in milliseconds |
+| Panel `sessions` | whether thurbox's session list is shown; the rail shows when it is hidden |
+| Event `session.status` | `session`, `name`, `to`; raises a toast for `blocked`, `done`, `failed` |
+| `store.selected` | the selected session id |
+
+Writes to `store`:
+
+| Key | Shape |
+| --- | --- |
+| `store.selected`, `store.focus_session` | thurbox's own keys, set to the session id it opens |
+| `zen_rail.peek` | the id of the session on the peek card, or `nil` |
+| `zen_rail.back` | the session id to go back to |
+| `zen_rail.toasts` | a list of at most 2 `{ session, body, text, role, glyph, at }` |
+| `zen_rail.rows` | the row spacing, then one session id per line, newline-separated |
+
+Offers:
+
+| Output | Shape |
+| --- | --- |
+| Pane | `zen-rail`, a float that decorates the `center` slot |
+| Actions | `zen_rail.peek`, `zen_rail.jump` in the command palette; `zen_rail.pick`, run by a click on a rail row |
+| Key | `alt+j`, global, runs `zen_rail.jump` |
+| Pill | **Jump**, runs `zen_rail.jump` |
+| UI state | `peek_open`, `rail_open`, both boolean |
+| Command `message` | "no session needs you" or "no other session to peek at" |
+
+It runs no program and exposes no file or CLI.
+
 ## Limits
 
 - It decorates the `center` slot. Another mod that decorates `center` runs
