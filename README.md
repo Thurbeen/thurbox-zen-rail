@@ -12,17 +12,21 @@ A thurbox interface mod. It gives the agent pane almost the full width.
   columns in its place, on the left edge of the agent pane. The agent's
   terminal gets all the other columns, and its program sees the new width.
   The rail shows one row per session, in the list's order, on a tinted
-  column: the session's status glyph in its status colour and the first
-  two letters of its name. The selected session's row has a bar and the
-  selection colour. A blocked session's row is tinted and pulses. Press
-  `F9` again to get the session list back. If you rebind the list's
-  toggle, the rail follows the new key.
+  column. Each row holds the session's status glyph and colour, the same
+  ones the session list shows, from the same source: a working session
+  spins, a blocked one is a diamond, an unreported one is `?`. The
+  selected session's row has a bar and the selection colour. A blocked
+  session's row is tinted and pulses. Press `F9` again to get the session
+  list back. If you rebind the list's toggle, the rail follows the new key.
 - The rail takes the mouse. Point at a row: the row lights up, and the
   agent pane's bottom border names the session, its status and how long
   it has had it. Click a row to open that session in the agent pane; a
   blocked session's row jumps to it the same way. Click the row of the
   session you are on to open its peek card. A click outside the card
   closes it.
+- While the peek card is open, thurbox gives it every key. The card uses
+  `j`, `k`, `down`, `up`, `enter`, `n` and `esc`; any other key closes the
+  card, so press that key again for what it does.
 - The `zen rail: peek` command, in thurbox's `Ctrl+P` palette, opens a
   peek card beside that session's dot. The card shows another session:
   its agent and how long it has had its status, its repository and
@@ -150,7 +154,11 @@ Then it checks:
 - `mod check` loads the mod.
 - The agent's terminal reports 88 of 120 columns with the list shown, 113
   with the rail, and 88 again after `F9` brings the list back.
-- `alt+j` answers, and the `Ctrl+P` palette offers the peek and opens it.
+- For each of six sessions in different states, the rail's glyph is the
+  glyph the session list shows, and the rail column holds no letters.
+- Hovering a row labels it, and each click opens the right session; a
+  second click peeks, and a key the card does not use closes it.
+- `alt+j` goes back, and the `Ctrl+P` palette offers the peek and opens it.
 - `mod remove` unloads the mod.
 
 ## License
