@@ -139,11 +139,14 @@ It runs no program and exposes no file or CLI.
 ## Develop
 
 - `scripts/check.sh` is the gate CI runs on thurbox 3.38.0: `stylua`,
-  `selene`, `shellcheck`, `tests/independence.sh` and `tests/e2e.sh`. It
-  also needs `git`, `tmux`, `thurbox`, `thurbox-cli` and `fleet` on `PATH`. Commit
-  first: the end-to-end test installs this repository's `HEAD`.
+  `selene`, `shellcheck`, `tests/independence.sh`, `tests/media.sh` and
+  `tests/e2e.sh`. It also needs `git`, `tmux`, `thurbox`, `thurbox-cli` and
+  `fleet` on `PATH`. Commit first: the end-to-end test installs this
+  repository's `HEAD`.
 - `demo/record.sh <dir>` records `demo.gif` and `demo.mp4` with `agg` and
-  `ffmpeg`.
+  `ffmpeg`, in thurbox's `doom` theme. They ship as release assets, never in
+  the repository: `tests/media.sh` fails on committed media and on a demo
+  that does not pin `doom`.
 
 ## License
 
