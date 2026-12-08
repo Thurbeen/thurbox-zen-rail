@@ -18,7 +18,8 @@ fi
 
 stylua --check mods lib
 selene mods lib
-shellcheck scripts/check.sh tests/sandbox.sh tests/e2e.sh tests/independence.sh tests/media.sh demo/record.sh
+shellcheck scripts/check.sh tests/sandbox.sh tests/e2e.sh tests/independence.sh tests/recipe.sh tests/media.sh demo/record.sh
 bash tests/independence.sh
+bash tests/recipe.sh
 bash tests/media.sh
 bash tests/e2e.sh
